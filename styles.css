@@ -1,0 +1,22 @@
+.local-accesscontrol-banner {
+    background: #c62828;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    text-align: center;
+    padding: 0.9rem 1rem;
+    margin: 51px 0 0;
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky;
+    top: 51px;
+    z-index: 1031;
+}
+
+@media (max-width: 767px) {
+    .local-accesscontrol-banner {
+        font-size: 0.98rem;
+        padding: 0.8rem 0.75rem;
+    }
+}
