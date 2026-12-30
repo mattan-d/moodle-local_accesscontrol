@@ -15,7 +15,7 @@ Moodle local plugin that blocks learners from regular courses until overdue mand
 ## Exemptions
 
 - Site administrators and configured teaching/management roles are not blocked.
-- Per course, teachers can exempt users whose profile fields match the configured keywords for reserve duty and separate class.
+- Per course, teachers can exempt users whose affiliation field (`realation_group` / קבוצות שיוך) contains the reserve-duty keyword, and users whose class field matches the separate-class keyword.
 
 ## Requirements
 

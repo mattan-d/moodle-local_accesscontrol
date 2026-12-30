@@ -31,5 +31,13 @@ defined('MOODLE_INTERNAL') || die();
  * @return bool
  */
 function xmldb_local_accesscontrol_upgrade($oldversion) {
+    if ($oldversion < 2026123001) {
+        $current = get_config('local_accesscontrol', 'miluimfield');
+        if ($current === false || $current === '' || $current === 'affiliation') {
+            set_config('miluimfield', 'realation_group', 'local_accesscontrol');
+        }
+        \cache::make('local_accesscontrol', 'userstate')->purge();
+    }
+
     return true;
 }

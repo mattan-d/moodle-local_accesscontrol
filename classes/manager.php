@@ -567,8 +567,9 @@ class manager {
     public static function get_exemption_reason(\stdClass $settings, int $userid): string {
         if (!empty($settings->exemptmiluim) && self::profile_field_contains(
             $userid,
-            (string)get_config('local_accesscontrol', 'miluimfield'),
-            (string)get_config('local_accesscontrol', 'miluimkeyword')
+            self::get_miluim_field_shortname(),
+            self::get_miluim_keyword(),
+            true
         )) {
             return get_string('exemptmiluim', 'local_accesscontrol');
         }
@@ -663,23 +664,94 @@ class manager {
     }
 
     /**
+     * Configured shortname of the affiliation profile field.
+     *
+     * @return string
+     */
+    protected static function get_miluim_field_shortname(): string {
+        $shortname = trim((string)get_config('local_accesscontrol', 'miluimfield'));
+        if ($shortname === '' || $shortname === 'affiliation') {
+            return 'realation_group';
+        }
+
+        return $shortname;
+    }
+
+    /**
+     * Configured reserve-duty keyword.
+     *
+     * @return string
+     */
+    protected static function get_miluim_keyword(): string {
+        $keyword = trim((string)get_config('local_accesscontrol', 'miluimkeyword'));
+        return $keyword === '' ? 'מילואים' : $keyword;
+    }
+
+    /**
+     * Resolve a custom profile field id by shortname.
+     *
+     * @param string $shortname
+     * @param bool $affiliationfallback Also match the affiliation field aliases and Hebrew name.
+     * @return int
+     */
+    protected static function get_profile_field_id(string $shortname, bool $affiliationfallback = false): int {
+        global $DB;
+
+        $candidates = [];
+        $shortname = trim($shortname);
+        if ($shortname !== '') {
+            $candidates[] = $shortname;
+        }
+        if ($affiliationfallback) {
+            foreach (['realation_group', 'relation_group', 'affiliation'] as $alias) {
+                if (!in_array($alias, $candidates, true)) {
+                    $candidates[] = $alias;
+                }
+            }
+        }
+
+        foreach ($candidates as $candidate) {
+            $fieldid = $DB->get_field('user_info_field', 'id', ['shortname' => $candidate]);
+            if ($fieldid) {
+                return (int)$fieldid;
+            }
+        }
+
+        if ($affiliationfallback) {
+            $fields = $DB->get_records('user_info_field', null, '', 'id, name');
+            foreach ($fields as $field) {
+                if (trim((string)$field->name) === 'קבוצות שיוך') {
+                    return (int)$field->id;
+                }
+            }
+        }
+
+        return 0;
+    }
+
+    /**
      * Whether a profile field contains a keyword.
      *
      * @param int $userid
      * @param string $shortname
      * @param string $keyword
+     * @param bool $affiliationfallback
      * @return bool
      */
-    protected static function profile_field_contains(int $userid, string $shortname, string $keyword): bool {
+    protected static function profile_field_contains(
+        int $userid,
+        string $shortname,
+        string $keyword,
+        bool $affiliationfallback = false
+    ): bool {
         global $DB;
 
-        $shortname = trim($shortname);
         $keyword = trim($keyword);
-        if ($shortname === '' || $keyword === '') {
+        if ($keyword === '') {
             return false;
         }
 
-        $fieldid = $DB->get_field('user_info_field', 'id', ['shortname' => $shortname]);
+        $fieldid = self::get_profile_field_id($shortname, $affiliationfallback);
         if (!$fieldid) {
             return false;
         }

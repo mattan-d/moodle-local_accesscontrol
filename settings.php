@@ -61,7 +61,7 @@ if ($hassiteconfig) {
         'local_accesscontrol/miluimfield',
         get_string('miluimfield', 'local_accesscontrol'),
         get_string('miluimfield_desc', 'local_accesscontrol'),
-        'affiliation',
+        'realation_group',
         PARAM_ALPHANUMEXT
     ));
 
