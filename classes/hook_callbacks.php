@@ -43,17 +43,20 @@ class hook_callbacks {
 
         if (isloggedin() && !isguestuser() && manager::is_user_blocked((int)$GLOBALS['USER']->id)) {
             $PAGE->requires->css('/local/accesscontrol/styles.css');
+            if (manager::should_show_dashboard_banner()) {
+                $PAGE->add_body_class('local-accesscontrol-blocked');
+            }
         }
     }
 
     /**
-     * Inject the red dashboard banner.
+     * Inject the red dashboard banner into the footer.
      *
-     * @param \core\hook\output\before_standard_top_of_body_html_generation $hook
+     * @param \core\hook\output\before_footer_html_generation $hook
      * @return void
      */
-    public static function before_standard_top_of_body_html_generation(
-        \core\hook\output\before_standard_top_of_body_html_generation $hook
+    public static function before_footer_html_generation(
+        \core\hook\output\before_footer_html_generation $hook
     ): void {
         $html = manager::render_dashboard_banner();
         if ($html !== '') {

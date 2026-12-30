@@ -6,17 +6,34 @@
     line-height: 1.4;
     text-align: center;
     padding: 0.9rem 1rem;
-    margin: 51px 0 0;
+    margin: 0;
     width: 100%;
     box-sizing: border-box;
-    position: sticky;
-    top: 51px;
-    z-index: 1031;
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1040;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.local-accesscontrol-blocked {
+    padding-bottom: 4.5rem;
+}
+
+body.local-accesscontrol-blocked .btn-footer-popover,
+body.local-accesscontrol-blocked .btn-footer-communication {
+    bottom: 5.5rem;
 }
 
 @media (max-width: 767px) {
     .local-accesscontrol-banner {
         font-size: 0.98rem;
         padding: 0.8rem 0.75rem;
+    }
+
+    body.local-accesscontrol-blocked {
+        padding-bottom: 5.5rem;
     }
 }

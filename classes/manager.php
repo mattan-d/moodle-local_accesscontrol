@@ -385,22 +385,33 @@ class manager {
     }
 
     /**
+     * Whether the dashboard banner should be shown for the current user and page.
+     *
+     * @return bool
+     */
+    public static function should_show_dashboard_banner(): bool {
+        global $USER;
+
+        if (!self::is_enabled() || !isloggedin() || isguestuser()) {
+            return false;
+        }
+
+        if (!self::is_dashboard_page()) {
+            return false;
+        }
+
+        return self::is_user_blocked((int)$USER->id);
+    }
+
+    /**
      * HTML banner for blocked users on the dashboard.
      *
      * @return string
      */
     public static function render_dashboard_banner(): string {
-        global $USER, $OUTPUT;
+        global $OUTPUT;
 
-        if (!self::is_enabled() || !isloggedin() || isguestuser()) {
-            return '';
-        }
-
-        if (!self::is_dashboard_page()) {
-            return '';
-        }
-
-        if (!self::is_user_blocked((int)$USER->id)) {
+        if (!self::should_show_dashboard_banner()) {
             return '';
         }
 

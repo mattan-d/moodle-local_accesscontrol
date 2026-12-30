@@ -9,7 +9,7 @@ Moodle local plugin that blocks learners from regular courses until overdue mand
 - After the deadline, enrolled learners who have not completed the course according to Moodle course completion are blocked from regular courses.
 - Blocked learners can still open the dashboard and any mandatory course they are enrolled in.
 - Attempts to open a regular course, including direct activity URLs, redirect to the dashboard.
-- A red banner is shown on the dashboard while the block is active.
+- A red banner is fixed to the dashboard footer while the block is active.
 - The block lifts automatically when no overdue incomplete mandatory course remains.
 
 ## Exemptions
@@ -61,7 +61,7 @@ Moodle local plugin that blocks learners from regular courses until overdue mand
 
 אחרי המועד, אם הקורס לא הושלם:
 
-- בראש ה־Dashboard מופיעה הודעה אדומה: "לא ביצעת את לומדות החובה ולכן תכני המודל חסומים בעבורך."
+- בתחתית ה־Dashboard, צמודה לפוטר, מופיעה הודעה אדומה: "לא ביצעת את לומדות החובה ולכן תכני המודל חסומים בעבורך."
 - אריחי הקורסים נשארים גלויים.
 - אפשר להיכנס לקורס החובה הזה ולכל קורס חובה נוסף שהלומד רשום אליו.
 - ניסיון להיכנס לקורס רגיל, גם בקישור ישיר, מחזיר ל־Dashboard.
